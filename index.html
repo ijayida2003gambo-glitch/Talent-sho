@@ -2,154 +2,139 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Talent Show</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talent Show - Login</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#160f0a;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #160f0a;
-  color: white;
+.container{
+width:90%;
+max-width:420px;
+background:#302014;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 25px #000;
 }
-
-header {
-  background: #24170e;
-  padding: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.logo{
+text-align:center;
+font-size:55px;
+font-weight:bold;
+color:#d6a52c;
+margin-bottom:10px;
 }
-
-.logo {
-  font-size: 30px;
-  font-weight: bold;
-  color: #d6a52c;
+.logo span{color:#a66b36}
+h2{text-align:center}
+p{text-align:center;color:#ccc}
+input{
+width:100%;
+padding:15px;
+margin:10px 0;
+border:1px solid #a66b36;
+border-radius:10px;
+background:#160f0a;
+color:white;
 }
-
-.logo span {
-  color: #a66b36;
+button{
+width:100%;
+padding:15px;
+margin-top:12px;
+border:none;
+border-radius:10px;
+background:#d6a52c;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
 }
-
-header button {
-  background: #d6a52c;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 20px;
+.switch{
+text-align:center;
+margin-top:20px;
+color:#d6a52c;
+cursor:pointer;
 }
-
-nav {
-  display: flex;
-  justify-content: space-around;
-  background: #302014;
-  padding: 15px 5px;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 13px;
-}
-
-main {
-  padding: 20px;
-}
-
-.welcome {
-  background: linear-gradient(135deg, #a66b36, #d6a52c);
-  padding: 25px;
-  border-radius: 15px;
-  color: #160f0a;
-  margin-bottom: 20px;
-}
-
-.welcome h1 {
-  margin-bottom: 10px;
-}
-
-.post {
-  background: #302014;
-  padding: 18px;
-  border-radius: 15px;
-  margin-top: 18px;
-}
-
-.post button {
-  background: #d6a52c;
-  border: none;
-  padding: 10px 15px;
-  margin-top: 12px;
-  border-radius: 8px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #aaa;
-}
+.hidden{display:none}
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">T<span>S</span></div>
-  <button onclick="alert('Welcome to Talent Show!')">
-    Join
-  </button>
-</header>
+<div class="container">
 
-<nav>
-  <a href="#">Home</a>
-  <a href="#">Friends</a>
-  <a href="#">Messages</a>
-  <a href="#">Videos</a>
-  <a href="#">Profile</a>
-</nav>
+<div class="logo">T<span>S</span></div>
 
-<main>
+<div id="login">
+<h2>Welcome Back!</h2>
+<p>Login to Talent Show</p>
 
-<section class="welcome">
-  <h1>Welcome to Talent Show</h1>
-  <p>Discover talents. Share creativity. Connect with the world.</p>
-</section>
+<form onsubmit="login(event)">
+<input type="email" id="loginEmail"
+placeholder="Email address" required>
 
-<h2>Explore Talents</h2>
+<input type="password" id="loginPassword"
+placeholder="Password" required>
 
-<div class="post">
-  <h3>🎤 Music & Singing</h3>
-  <p>Show the world your musical talent.</p>
-  <button>Explore</button>
+<button type="submit">LOGIN</button>
+</form>
+
+<div class="switch" onclick="showRegister()">
+Create a new account
+</div>
 </div>
 
-<div class="post">
-  <h3>💃 Dance</h3>
-  <p>Share your dancing skills.</p>
-  <button>Explore</button>
+<div id="register" class="hidden">
+<h2>Create Account</h2>
+<p>Join the Talent Show community</p>
+
+<form onsubmit="register(event)">
+<input type="text" id="name"
+placeholder="Full name" required>
+
+<input type="email" id="email"
+placeholder="Email address" required>
+
+<input type="password" id="password"
+placeholder="Create password" minlength="8" required>
+
+<button type="submit">REGISTER</button>
+</form>
+
+<div class="switch" onclick="showLogin()">
+Already have an account? Login
+</div>
 </div>
 
-<div class="post">
-  <h3>🎬 Videos</h3>
-  <p>Watch and share creative videos.</p>
-  <button>Explore</button>
 </div>
 
-<div class="post">
-  <h3>🤖 AI Studio</h3>
-  <p>Create amazing content with AI.</p>
-  <button>Explore</button>
-</div>
+<script>
+function showRegister(){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("register").classList.remove("hidden");
+}
 
-</main>
+function showLogin(){
+document.getElementById("register").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+}
 
-<footer>
-  © 2026 Talent Show. All rights reserved.
-</footer>
+function register(e){
+e.preventDefault();
+alert("Registration interface ready! Backend connection is needed to create your account.");
+}
+
+function login(e){
+e.preventDefault();
+alert("Login interface ready! Backend connection is needed to authenticate your account.");
+}
+</script>
 
 </body>
 </html>
