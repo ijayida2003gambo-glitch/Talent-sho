@@ -2,138 +2,329 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talent Show - Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talent Show</title>
 
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#160f0a;
-color:white;
-display:flex;
-justify-content:center;
-align-items:center;
-min-height:100vh;
+ margin:0;
+ background:#160f0a;
+ color:white;
+ font-family:Arial,sans-serif;
 }
-.container{
-width:90%;
-max-width:420px;
-background:#302014;
-padding:30px;
-border-radius:20px;
-box-shadow:0 0 25px #000;
+header{
+ background:#302014;
+ padding:15px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
 }
 .logo{
-text-align:center;
-font-size:55px;
-font-weight:bold;
-color:#d6a52c;
-margin-bottom:10px;
+ font-size:30px;
+ font-weight:bold;
+ color:#d6a52c;
 }
 .logo span{color:#a66b36}
-h2{text-align:center}
-p{text-align:center;color:#ccc}
-input{
-width:100%;
-padding:15px;
-margin:10px 0;
-border:1px solid #a66b36;
-border-radius:10px;
-background:#160f0a;
-color:white;
-}
 button{
-width:100%;
-padding:15px;
-margin-top:12px;
-border:none;
-border-radius:10px;
-background:#d6a52c;
-font-weight:bold;
-font-size:16px;
-cursor:pointer;
+ background:#d6a52c;
+ color:#160f0a;
+ border:0;
+ padding:12px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:bold;
 }
-.switch{
-text-align:center;
-margin-top:20px;
-color:#d6a52c;
-cursor:pointer;
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border:1px solid #a66b36;
+ border-radius:8px;
+ background:#24170e;
+ color:white;
 }
+.page{
+ max-width:650px;
+ margin:auto;
+ padding:15px;
+}
+.card{
+ background:#302014;
+ padding:18px;
+ margin:15px 0;
+ border-radius:12px;
+}
+.center{text-align:center}
 .hidden{display:none}
+nav{
+ display:flex;
+ justify-content:space-around;
+ background:#302014;
+ padding:12px 2px;
+ position:sticky;
+ bottom:0;
+}
+nav button{
+ background:transparent;
+ color:white;
+ padding:8px 5px;
+ font-size:12px;
+}
+nav button:hover{color:#d6a52c}
+h2{color:#d6a52c}
+.profile{
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ background:#a66b36;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:28px;
+ margin:auto;
+}
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+ <div class="logo">T<span>S</span></div>
+ <div>TALENT SHOW</div>
+ <button onclick="logout()">Logout</button>
+</header>
 
-<div class="logo">T<span>S</span></div>
+<!-- LOGIN -->
 
-<div id="login">
-<h2>Welcome Back!</h2>
-<p>Login to Talent Show</p>
+<section id="login" class="page">
+ <div class="card center">
+  <h1 class="logo">T<span>S</span></h1>
+  <h2>Welcome to Talent Show</h2>
+  <p>Discover talents. Share creativity.</p>
 
-<form onsubmit="login(event)">
-<input type="email" id="loginEmail"
-placeholder="Email address" required>
+  <input id="loginEmail" type="email"
+  placeholder="Email address">
 
-<input type="password" id="loginPassword"
-placeholder="Password" required>
+  <input id="loginPassword" type="password"
+  placeholder="Password">
 
-<button type="submit">LOGIN</button>
-</form>
+  <button onclick="enterApp()">LOGIN</button>
 
-<div class="switch" onclick="showRegister()">
-Create a new account
+  <p onclick="showRegister()" style="color:#d6a52c;cursor:pointer">
+   Create New Account
+  </p>
+ </div>
+</section>
+
+<!-- REGISTER -->
+
+<section id="register" class="page hidden">
+ <div class="card center">
+  <h2>Create Your Account</h2>
+
+  <input id="regName" placeholder="Full name">
+  <input id="regEmail" type="email" placeholder="Email">
+  <input id="regPassword" type="password"
+  placeholder="Password">
+
+  <button onclick="createAccount()">REGISTER</button>
+
+  <p onclick="showLogin()" style="color:#d6a52c;cursor:pointer">
+   Already have an account? Login
+  </p>
+ </div>
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="hidden">
+
+<div class="page">
+
+<div class="card">
+ <h2>Welcome to Talent Show!</h2>
+ <p>Your talent deserves to be seen by the world.</p>
 </div>
+
+<div id="home">
+
+<h2>Home Feed</h2>
+
+<div class="card">
+ <h3>Create a Post</h3>
+ <textarea id="postText"
+ placeholder="What would you like to share?"></textarea>
+
+ <button onclick="createPost()">Publish Post</button>
 </div>
 
-<div id="register" class="hidden">
-<h2>Create Account</h2>
-<p>Join the Talent Show community</p>
-
-<form onsubmit="register(event)">
-<input type="text" id="name"
-placeholder="Full name" required>
-
-<input type="email" id="email"
-placeholder="Email address" required>
-
-<input type="password" id="password"
-placeholder="Create password" minlength="8" required>
-
-<button type="submit">REGISTER</button>
-</form>
-
-<div class="switch" onclick="showLogin()">
-Already have an account? Login
-</div>
-</div>
+<div id="feed"></div>
 
 </div>
+
+<div id="friends" class="hidden">
+ <h2>Friends</h2>
+ <div class="card">
+  <p>Connect with talented people around the world.</p>
+  <button onclick="alert('Friend discovery will be connected to the backend.')">
+   Find Friends
+  </button>
+ </div>
+</div>
+
+<div id="messages" class="hidden">
+ <h2>Messages</h2>
+ <div class="card">
+  <p>💬 Your conversations will appear here.</p>
+ </div>
+</div>
+
+<div id="notifications" class="hidden">
+ <h2>Notifications</h2>
+ <div class="card">
+  <p>🔔 Welcome to Talent Show!</p>
+ </div>
+</div>
+
+<div id="videos" class="hidden">
+ <h2>Talent Videos</h2>
+ <div class="card">
+  <p>🎬 Discover videos from talented creators.</p>
+  <input type="file" accept="video/*">
+  <button onclick="alert('Video uploading requires backend storage.')">
+   Upload Video
+  </button>
+ </div>
+</div>
+
+<div id="ai" class="hidden">
+ <h2>AI Studio</h2>
+ <div class="card">
+  <p>Create amazing ideas with AI.</p>
+  <input id="aiPrompt" placeholder="Describe your idea">
+  <button onclick="alert('AI generation will be connected to an AI API.')">
+   Generate
+  </button>
+ </div>
+</div>
+
+<div id="profile" class="hidden">
+ <div class="card center">
+  <div class="profile">TS</div>
+  <h2 id="profileName">My Profile</h2>
+  <p>Talent Show Creator</p>
+  <button onclick="alert('Profile editing will be added next.')">
+   Edit Profile
+  </button>
+ </div>
+</div>
+
+<div id="settings" class="hidden">
+ <h2>Settings</h2>
+ <div class="card">
+  <p>Account Settings</p>
+  <p>Privacy</p>
+  <p>Security</p>
+  <p>Help and Support</p>
+ </div>
+</div>
+
+</div>
+
+<nav>
+ <button onclick="openPage('home')">🏠<br>Home</button>
+ <button onclick="openPage('friends')">👥<br>Friends</button>
+ <button onclick="openPage('messages')">💬<br>Messages</button>
+ <button onclick="openPage('videos')">🎬<br>Videos</button>
+ <button onclick="openPage('profile')">👤<br>Profile</button>
+</nav>
+
+</section>
 
 <script>
-function showRegister(){
-document.getElementById("login").classList.add("hidden");
-document.getElementById("register").classList.remove("hidden");
-}
 
 function showLogin(){
-document.getElementById("register").classList.add("hidden");
-document.getElementById("login").classList.remove("hidden");
+ document.getElementById('register').classList.add('hidden');
+ document.getElementById('login').classList.remove('hidden');
 }
 
-function register(e){
-e.preventDefault();
-alert("Registration interface ready! Backend connection is needed to create your account.");
+function showRegister(){
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('register').classList.remove('hidden');
 }
 
-function login(e){
-e.preventDefault();
-alert("Login interface ready! Backend connection is needed to authenticate your account.");
+function createAccount(){
+ let name=document.getElementById('regName').value;
+ let email=document.getElementById('regEmail').value;
+ let password=document.getElementById('regPassword').value;
+
+ if(!name || !email || password.length<8){
+  alert('Enter your details and use at least 8 characters for your password.');
+  return;
+ }
+
+ document.getElementById('profileName').innerText=name;
+
+ alert('Registration interface completed! Real account creation requires backend connection.');
+
+ enterApp();
 }
+
+function enterApp(){
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('register').classList.add('hidden');
+ document.getElementById('dashboard').classList.remove('hidden');
+ openPage('home');
+}
+
+function logout(){
+ document.getElementById('dashboard').classList.add('hidden');
+ document.getElementById('login').classList.remove('hidden');
+}
+
+function openPage(page){
+ let pages=[
+ 'home','friends','messages','notifications',
+ 'videos','ai','profile','settings'
+ ];
+
+ pages.forEach(p=>{
+  document.getElementById(p).classList.add('hidden');
+ });
+
+ document.getElementById(page).classList.remove('hidden');
+}
+
+function createPost(){
+ let text=document.getElementById('postText').value;
+
+ if(!text.trim()){
+  alert('Write something first!');
+  return;
+ }
+
+ let post=document.createElement('div');
+ post.className='card';
+ post.innerHTML='<h3>Talent Show Member</h3>';
+
+ let content=document.createElement('p');
+ content.textContent=text;
+ post.appendChild(content);
+
+ let like=document.createElement('button');
+ like.textContent='❤️ Like';
+ like.onclick=()=>like.textContent='❤️ Liked';
+
+ post.appendChild(like);
+
+ document.getElementById('feed').prepend(post);
+
+ document.getElementById('postText').value='';
+}
+
 </script>
 
 </body>
