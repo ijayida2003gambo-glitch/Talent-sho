@@ -311,33 +311,49 @@ function openPage(page){
  document.getElementById(page).classList.remove('hidden');
 }
 
-function createPost(){
- let text=document.getElementById('postText').value;
+async function createPost(){
 
- if(!text.trim()){
+ let text = document.getElementById('postText').value.trim();
+
+ if(!text){
   alert('Write something first!');
   return;
  }
 
- let post=document.createElement('div');
- post.className='card';
- post.innerHTML='<h3>Talent Show Member</h3>';
+ const { data, error } = await supabaseClient
+  .from('posts')
+  .insert([
+   { content: text }
+  ])
+  .select();
 
- let content=document.createElement('p');
- content.textContent=text;
+ if(error){
+  alert('Post failed: ' + error.message);
+  return;
+ }
+
+ let post = document.createElement('div');
+ post.className = 'card';
+
+ let title = document.createElement('h3');
+ title.textContent = 'Talent Show Member';
+ post.appendChild(title);
+
+ let content = document.createElement('p');
+ content.textContent = text;
  post.appendChild(content);
 
- let like=document.createElement('button');
- like.textContent='❤️ Like';
- like.onclick=()=>like.textContent='❤️ Liked';
-
+ let like = document.createElement('button');
+ like.textContent = '❤️ Like';
+ like.onclick = () => like.textContent = '❤️ Liked';
  post.appendChild(like);
 
  document.getElementById('feed').prepend(post);
 
- document.getElementById('postText').value='';
-}
+ document.getElementById('postText').value = '';
 
+ alert('Your post has been saved!');
+}
 </script>
 
 </body>
